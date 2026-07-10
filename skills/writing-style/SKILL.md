@@ -47,6 +47,11 @@ Avoid these dramatic/superlative constructions:
 - "This isn't merely X; it's fundamentally Y"
 - Starting sentences with "The key insight here is that..."
 - "What makes this particularly interesting is..."
+- "Why this matters"
+- "The goal was simple..."
+- "The important part is..."
+- "This is where..." or "That is where..."
+- "This should be done" or "This must be done" in personal writeups
 
 ## 4. Tone Guidelines
 
@@ -55,7 +60,10 @@ Avoid these dramatic/superlative constructions:
 - Honest about uncertainties and WIP status
 - Questions-driven structure can be used (pose questions, then answer them, but try to use first-person narrative or a monologue tone)
 - No excessive validation or superlatives
-- No hedging qualifiers ("quite", "rather", "fairly")
+- Hedging qualifiers are fine ("quite", "rather", "fairly") - these can look a little redundant but honestly, I think this adds a humane element to sentences
+- For personal setup posts, prefer "I did this", "I changed this", "I kept this", and "I decided this" over guide-style commands like "do this", "use this", or "change that"
+- If something is optional for the reader, frame it lightly with "you could" or "maybe this is useful" instead of "you should"
+- Avoid artificial summary beats that sound like a pitch or case study. Let the reasoning flow naturally from the setup
 
 ## 5. Technical Writing
 
@@ -70,6 +78,15 @@ Avoid these dramatic/superlative constructions:
 - Numbered sections with H2 headers
 - Lists for enumerable items
 - Horizontal rules between major sections
+
+## 7. Punctuation And Links
+
+- Avoid colons as fake dramatic breakpoints in prose
+- Prefer two normal sentences over a colon-punchline sentence
+- Avoid em dashes for dramatic turns
+- Apply punctuation rules to prose only
+- Do not remove or avoid necessary syntax in URLs, Markdown links, frontmatter, YAML, code blocks, key-value config, timestamps, or command output
+- `https://example.com`, `[blog post](https://example.com)`, `key: value`, and `03:05` are technical syntax, not writing style problems
 
 ---
 
