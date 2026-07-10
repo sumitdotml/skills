@@ -31,3 +31,17 @@ Initialized on 2026-03-24.
   - file:relative/path:line
   - commit:hash
 ```
+
+### MISTAKE-20260710-001
+
+- status: resolved
+- severity: medium
+- scope_tags: [tests, config]
+- pattern: installer test ran from the source repository instead of its isolated target
+- prevention_rule: installer tests must change into the temporary project and stop on the first failed assertion
+- validation_check: `tests/install.sh` passes without creating `.agents` or `.claude` in the source repository
+- first_seen: 2026-07-10
+- last_seen: 2026-07-10
+- occurrence_count: 1
+- evidence:
+  - file:tests/install.sh:15
