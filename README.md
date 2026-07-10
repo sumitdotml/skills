@@ -1,34 +1,54 @@
 # Skills
 
-Agent skills for personal use.
+Reusable agent skills and a small installer for Codex and Claude.
 
-## Install
+## 1. Install
+
+Run this from the project where you want project-level skills or support files:
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/sumitdotml/skills/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sumitdotml/skills/main/install.sh | bash
 ```
 
-Installer behavior:
-- Skills are installed to `.agents/skills`.
-- Hooks are installed to `.agents/hooks/` and wired into `.agents/settings.local.json`.
-- The installer sets `.claude` as a symlink to `.agents` (asks before replacing an existing non-symlink).
-- The installer creates `AGENTS.md` and `AGENT_MISTAKES.md` if missing.
-- If `AGENTS.md` already exists, the installer asks before appending guardrails.
-- The installer creates `CLAUDE.md` as a symlink to `AGENTS.md` (asks before replacing an existing non-symlink).
+The installer asks for the scope, tools, and skills, followed by the optional project files. Running `./install.sh` from a checkout uses that checkout instead of fetching GitHub.
 
-## Available Skills
+For scripted installs:
 
-- **coding-principles** - Behavioral guidelines to reduce common LLM coding mistakes
-- **commit** - Commit current work to git with concise, well-formatted commit messages
-- **mistake-memory-guardrails** - Global mistake-memory guardrails across code, docs, tests, config, and planning edits
-- **model-debate** - Multi-model convergence planning via structured AI debate
-- **read-arxiv-paper** - taken from Karpathy's nanochat GitHub; for quickly getting arxiv paper summaries
-- **tinygrad** - A minimal tensor library with autograd, JIT compilation, and multi-device support
-- **writing-style** - Writing style guidelines for technical and blog-style content
+```bash
+./install.sh --scope project --tools both --skills commit,writing-style
+./install.sh --list
+```
 
-## Hooks
+Supplying `--scope`, `--tools`, and `--skills` together skips the prompts and leaves optional project files unchanged. Run `./install.sh --help` for the accepted values.
 
-PreToolUse hooks that block unsafe Bash commands (installed to `.agents/hooks/`):
+## 2. Paths
 
-- **block-dangerous-git.sh** - Blocks `git push`, `git reset --hard`, `git clean -f`, `git branch -D`, `git checkout .`, `git restore .`
-- **block-pip.sh** - Blocks `pip`/`pip3`/`python -m pip`; use `uv` instead
+| Scope   | Codex              | Claude             |
+| ------- | ------------------ | ------------------ |
+| Project | `.agents/skills`   | `.claude/skills`   |
+| User    | `~/.agents/skills` | `~/.claude/skills` |
+
+Existing `.agents` and `.claude` directories stay in place. A user skill found under the older `~/.codex/skills` path is skipped for Codex to avoid registering it twice.
+
+## 3. Optional Project Files
+
+- `AGENTS.md` receives a managed guardrails section.
+- `AGENT_MISTAKES.md` is created only when missing.
+- `CLAUDE.md` imports `AGENTS.md` without replacing existing instructions.
+- Claude hooks are added under `.claude/hooks` and merged into `.claude/settings.local.json` with `jq`.
+
+Rerunning the installer skips identical skills and avoids duplicate guardrails, imports, and hook entries.
+
+## 4. Available Skills
+
+`coding-principles`, `commit`, `design-taste-frontend`, `mistake-memory-guardrails`, `model-debate`, `project-state`, `read-arxiv-paper`, `tinygrad`, `verification-honesty`, and `writing-style`.
+
+Run `./install.sh --list` for descriptions.
+
+## 5. Development
+
+```bash
+tests/install.sh
+```
+
+The tests use temporary project and home directories, leaving the checkout unchanged.
