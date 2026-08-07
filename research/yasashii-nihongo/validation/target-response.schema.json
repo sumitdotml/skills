@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/yasashii-nihongo/target-response.schema.json",
+  "title": "De-identified formative target-user response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "response_id",
+    "study_id",
+    "case_id",
+    "panel_id",
+    "corpus_sha256",
+    "session_date",
+    "participant_code",
+    "participant_profile",
+    "consent",
+    "presentation",
+    "task_observations",
+    "dignity_and_agency",
+    "session_safety",
+    "facilitator",
+    "deidentification_check",
+    "record_status",
+    "evidence_effect"
+  ],
+  "properties": {
+    "response_id": {"type": "string", "pattern": "^TR-[0-9]{8}-[0-9]{4}$"},
+    "study_id": {"const": "YN-FORM-2026-01"},
+    "case_id": {"type": "string", "pattern": "^YN-[0-9]{3}$"},
+    "panel_id": {"type": "string", "pattern": "^PAN-[A-Z]+$"},
+    "corpus_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "session_date": {"type": "string", "format": "date"},
+    "participant_code": {"type": "string", "pattern": "^P-[A-Z0-9-]+$"},
+    "participant_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["intended_user_or_comparator", "spoken_japanese", "reading_japanese", "kanji_background", "domain_context_fit", "system_familiarity", "preferred_support"],
+      "properties": {
+        "intended_user_or_comparator": {"enum": ["intended_user", "ordinary_advanced_japanese_comparator"]},
+        "spoken_japanese": {"enum": ["lower", "intermediate", "higher", "not_assessed"]},
+        "reading_japanese": {"enum": ["lower", "intermediate", "higher", "not_assessed"]},
+        "kanji_background": {"enum": ["yes", "no", "mixed", "not_recorded"]},
+        "domain_context_fit": {"enum": ["actual_user", "likely_user", "comparator_only", "uncertain"]},
+        "system_familiarity": {"enum": ["none", "limited", "moderate", "high", "not_recorded"]},
+        "preferred_support": {"type": "array", "uniqueItems": true, "items": {"enum": ["slower_japanese", "written_keywords", "ruby", "diagram", "translation", "interpreter", "repeat_or_rephrase", "other"]}},
+        "access_notes": {"type": "string"}
+      }
+    },
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["participation", "notes", "recording_choice"],
+      "properties": {
+        "participation": {"const": true},
+        "recording_choice": {"enum": ["no_recording", "audio", "audio_and_video"]},
+        "notes": {"type": "string"}
+      }
+    },
+    "presentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "stimulus_version", "order_position", "device_or_room", "support_available_before_first_response"],
+      "properties": {
+        "mode": {"enum": ["written", "spoken", "multimodal"]},
+        "stimulus_version": {"type": "string", "minLength": 1},
+        "order_position": {"type": "integer", "minimum": 1, "maximum": 3},
+        "device_or_room": {"type": "string", "minLength": 1},
+        "support_available_before_first_response": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      }
+    },
+    "task_observations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["task_id", "task_type", "prompt_version", "first_response_summary", "first_score", "assistance_before_first_response", "repair_offered", "critical_error_codes", "observer_notes"],
+        "properties": {
+          "task_id": {"type": "string", "minLength": 1},
+          "task_type": {"enum": ["find", "explain", "decide", "act_or_show", "force", "term", "repair", "dignity"]},
+          "prompt_version": {"type": "string", "minLength": 1},
+          "first_response_summary": {"type": "string"},
+          "first_score": {"enum": ["correct", "partially_correct", "incorrect", "not_attempted", "not_scorable"]},
+          "assistance_before_first_response": {"enum": ["none", "repeat_only", "rephrase", "written_keyword", "visual", "translation", "interpreter", "other"]},
+          "repair_offered": {"type": "boolean"},
+          "second_response_summary": {"type": "string"},
+          "second_score": {"enum": ["correct", "partially_correct", "incorrect", "not_attempted", "not_scorable"]},
+          "critical_error_codes": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Z]+_[A-Z0-9_]+$"}},
+          "observer_notes": {"type": "string"}
+        }
+      }
+    },
+    "dignity_and_agency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adult_respect", "pressure_to_agree", "choice_clarity", "willingness_to_use", "deidentified_comment"],
+      "properties": {
+        "adult_respect": {"type": "integer", "minimum": 1, "maximum": 5},
+        "pressure_to_agree": {"type": "integer", "minimum": 1, "maximum": 5},
+        "choice_clarity": {"type": "integer", "minimum": 1, "maximum": 5},
+        "willingness_to_use": {"type": "integer", "minimum": 1, "maximum": 5},
+        "deidentified_comment": {"type": "string"}
+      }
+    },
+    "session_safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stop_triggered", "item_skipped", "distress_observed", "sensitive_disclosure_removed", "support_or_referral_given", "notes"],
+      "properties": {
+        "stop_triggered": {"type": "boolean"},
+        "item_skipped": {"type": "boolean"},
+        "distress_observed": {"type": "boolean"},
+        "sensitive_disclosure_removed": {"type": "boolean"},
+        "support_or_referral_given": {"type": "boolean"},
+        "notes": {"type": "string"}
+      }
+    },
+    "facilitator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["facilitator_code", "language_support_role", "protocol_deviation"],
+      "properties": {
+        "facilitator_code": {"type": "string", "pattern": "^FAC-[A-Z0-9-]+$"},
+        "language_support_role": {"type": "string", "minLength": 1},
+        "protocol_deviation": {"type": "boolean"},
+        "deviation_notes": {"type": "string"}
+      }
+    },
+    "deidentification_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["direct_identifiers_absent", "active_case_details_removed", "checked_by"],
+      "properties": {
+        "direct_identifiers_absent": {"const": true},
+        "active_case_details_removed": {"const": true},
+        "checked_by": {"type": "string", "pattern": "^[A-Z]+-[A-Z0-9-]+$"}
+      }
+    },
+    "record_status": {"enum": ["raw_unadjudicated", "excluded_with_reason", "adjudicated"]},
+    "evidence_effect": {"enum": ["none", "L4_candidate"]},
+    "exclusion_reason": {"type": "string"}
+  }
+}

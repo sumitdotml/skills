@@ -1,0 +1,93 @@
+{
+  "review_type": "non_human_ai_desk_preflight",
+  "reviewed_at": "2026-08-07",
+  "reviewer": "Codex",
+  "evidence_effect": "none",
+  "warning": "These revisions correct issues identified by a non-human desk review. They are not target-user or qualified-domain validation.",
+  "revisions": {
+    "YN-001": {
+      "reason_codes": ["SEM_SCOPE", "TERM_DROP", "PRAG_WEAKEN"],
+      "new_reference_rewrite": "3階の 台所の 近くで 火事です。エレベーターは 使わないでください。係の人の 指示を 聞いて、非常階段〈火事などのときに 逃げるための 階段〉で 逃げてください。",
+      "new_term_candidates": ["エレベーター", "3階", "非常階段"],
+      "new_operations": ["PRIORITIZE", "SPLIT", "COMMON_WORD", "PRESERVE_FORCE", "PROTECT_TERM", "GLOSS"]
+    },
+    "YN-007": {
+      "reason_codes": ["SEM_SCOPE", "TERM_DROP", "SEM_TIME"],
+      "new_reference_rewrite": "水を もらうことが できます。今日 15時から 17時までです。場所は 体育館の 北の 入口です。一世帯〈いっしょに 生活する 1つの グループ〉は 6リットルまでです。",
+      "new_term_candidates": ["6リットル", "体育館", "一世帯"],
+      "new_operations": ["PRIORITIZE", "SPLIT", "DATE_EXPLICIT", "CONCRETIZE", "PRESERVE_FORCE", "PROTECT_TERM", "GLOSS"]
+    },
+    "YN-010": {
+      "reason_codes": ["SEM_SCOPE", "SEM_HALLUCINATION", "TERM_DROP"],
+      "new_reference_rewrite": "安否確認〈家族や 友だちが 大丈夫か 調べること〉をします。受付で、その人の 名前と 生まれた日を 言ってください。個人情報を 守るため、受付が 情報を 教えてもよい 人か 確認できないときは、情報を 教えることが できません。",
+      "new_operations": ["PROTECT_TERM", "GLOSS", "SPLIT", "CONCRETIZE", "PRESERVE_FORCE", "ADD_CONTEXT"]
+    },
+    "YN-016": {
+      "reason_codes": ["TERM_FALSE_FRIEND"],
+      "new_reference_rewrite": "給付金〈役所から もらう お金〉を 申し込む人は、2026年9月30日までに 書類を 役所へ 届けてください。必要なもの：・申請書 ・本人確認書類〈あなたが だれかを 確認する 書類〉の コピー"
+    },
+    "YN-019": {
+      "reason_codes": ["SEM_TIME", "TERM_DROP"],
+      "new_reference_rewrite": "予約の日を 変えたいですか。前開庁日〈予約の日の すぐ 前の、役所が 開いている日〉の 17時までに、担当課へ 電話してください。",
+      "new_term_candidates": ["前開庁日", "担当課"],
+      "new_operations": ["DIRECT_ANSWER", "SPLIT", "COMMON_WORD", "PRESERVE_FORCE", "PROTECT_TERM", "GLOSS"]
+    },
+    "YN-028": {
+      "reason_codes": ["TERM_DROP"],
+      "new_reference_rewrite": "この 決定に 納得できないときは、審査請求〈役所に もう一度 調べてくださいと 頼む 手続〉が できます。決定通知〈決定を 知らせる 手紙〉を 受け取った 次の日から 3か月以内です。"
+    },
+    "YN-036": {
+      "reason_codes": ["SEM_HALLUCINATION", "PRAG_AGENCY_LOSS", "TERM_DROP"],
+      "new_reference_rewrite": "手術を 受けるか 決めるための 大切な 説明です。手術の 目的、主な 合併症〈手術で 起こるかもしれない 問題〉、ほかの 治療、手術を 受けないときに どうなるかを 説明します。説明を 聞いたあと、手術を 受けるか 受けないかを あなたが 決めます。分からないことが あるときは、まだ 同意しないでください。言葉の 助けが 必要なときは、医療通訳が 必要だと 病院に 伝えてください。"
+    },
+    "YN-038": {
+      "reason_codes": ["TERM_FALSE_FRIEND", "AUD_CHANNEL"],
+      "new_reference_rewrite": "この 薬を 7日間 飲みます。朝・昼・夜の ごはんの あとに 飲みます。1回に 2錠〈薬 2つ〉です。1日に 3回です。",
+      "new_operations": ["PRIORITIZE", "SPLIT", "CONCRETIZE", "PRESERVE_FORCE", "PROTECT_TERM", "GLOSS"]
+    },
+    "YN-044": {
+      "reason_codes": ["SEM_UNCERTAINTY", "PRAG_BLAME"],
+      "new_reference_rewrite": "大切な 病気や 治療の 説明です。家族が 通訳すると、正しく 伝わらないことや、あなたの 秘密を 守ることが 難しいことが あります。そのため、病院が 医療通訳〈病院で 言葉を 手伝う 専門の人〉を 手配します。"
+    },
+    "YN-047": {
+      "reason_codes": ["INFO_OVERDELETE", "TERM_DROP"],
+      "new_reference_rewrite": "被疑者には、黙秘権〈質問に 答えないことが できる 権利〉が あります。質問に 答えなかったことだけを 理由に、不利な 扱いを 受けることは ありません。この 権利を 正しく 説明するため、通訳を 使います。"
+    },
+    "YN-054": {
+      "reason_codes": ["SEM_SCOPE", "TERM_DROP"],
+      "new_reference_rewrite": "この 書類に 署名〈サイン〉すると、あとで お金などを 求める 請求権の 一部を 放棄〈その 権利を 使わないと 決めること〉することが あります。分からないときは、まだ 署名しないでください。弁護士などに 書類を 見せてください。"
+    },
+    "YN-061": {
+      "reason_codes": ["SEM_ACTOR", "TERM_DROP"],
+      "new_reference_rewrite": "校外学習〈学校の 外で 勉強する 行事〉に 参加するためには、保護者同意書〈保護者が 参加しても いいと 書く 紙〉が 必要です。9月10日までに 担任〈クラスの 先生〉へ 出してください。",
+      "new_term_candidates": ["校外学習", "保護者同意書", "保護者", "担任"]
+    },
+    "YN-063": {
+      "reason_codes": ["TERM_DROP"],
+      "new_reference_rewrite": "食物アレルギー〈食べ物で 体の 調子が 悪くなること〉が ある 子どもは、学校生活管理指導表〈学校で 安全に 生活するため、医者が 書く 紙〉が 必要です。4月5日までに 学校へ 出してください。"
+    },
+    "YN-069": {
+      "reason_codes": ["SEM_SCOPE", "SEM_ACTOR", "TERM_DROP"],
+      "new_reference_rewrite": "学校広報〈学校が 外の人にも 見せる お知らせ〉に、子どもの 写真を 出しても いいか、保護者が 決めます。写真を 出してほしくないときは、同意書の『同意しない』に チェックしてください。",
+      "new_term_candidates": ["学校広報", "保護者", "同意書", "同意しない"],
+      "new_operations": ["PROTECT_TERM", "GLOSS", "SPLIT", "PRESERVE_FORCE", "CONCRETIZE"]
+    },
+    "YN-073": {
+      "reason_codes": ["PRAG_WEAKEN", "SEM_SCOPE", "TERM_DROP"],
+      "new_reference_rewrite": "いじめの ことを 話してくれて、ありがとうございます。あなたの 安全が 一番 大切です。助けるために 必要な 先生や 職員だけに、この 話を 伝えます。だれに 伝えるかを、できるだけ あなたに 説明します。通訳が 必要ですか。"
+    },
+    "YN-079": {
+      "reason_codes": ["TERM_DROP"],
+      "new_reference_rewrite": "暑さ指数〈暑さの 危険を 表す 数字〉が 基準を 超えました。15分 仕事をしたら、休んでください。水と 塩分を とってください。めまいが あるときは、仕事を やめて、責任者へ 言ってください。",
+      "new_operations": ["SPLIT", "DATE_EXPLICIT", "PRESERVE_FORCE", "COMMON_WORD", "PROTECT_TERM", "GLOSS", "ESCALATE"]
+    },
+    "YN-089": {
+      "reason_codes": ["TERM_DROP", "PRAG_AGENCY_LOSS"],
+      "new_reference_rewrite": "この 書類は、自己都合退職の 申出書〈あなたが 自分から 会社を やめたいと 伝える 書類〉です。署名〈サイン〉すると、解雇〈会社が あなたを やめさせること〉ではなく、あなたが 自分から やめたいと 言った、と 扱われることが あります。分からないときは まだ 署名しないで、労働相談や 通訳に 聞いてください。"
+    },
+    "YN-101": {
+      "reason_codes": ["SEM_CAUSALITY", "LANG_AMBIGUOUS"],
+      "new_reference_rewrite": "この 研究では、寝ている 時間が 短い 人ほど、症状が 多い 傾向が ありました。ただし、睡眠が 短いことが 症状の 原因だと、この 研究だけで 決まったわけでは ありません。"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "study_id": "YN-FORM-2026-01",
+  "updated_at": "2026-08-07",
+  "overall_status": "designed_not_run",
+  "corpus": {
+    "path": "../examples.jsonl",
+    "sha256": "a1c8c5384253145cd3c33f4ea3e5710a5f5f980c47bed23bd6a822b2895aed47",
+    "case_count": 120,
+    "current_evidence_level": "L0_draft"
+  },
+  "pilot": {
+    "manifest": "pilot-manifest.json",
+    "case_count": 24,
+    "domain_panel_count": 8,
+    "status": "awaiting_governance_and_domain_review"
+  },
+  "actual_human_evidence": {
+    "participants_recruited": 0,
+    "sessions_completed": 0,
+    "valid_response_records": 0,
+    "target_feedback_imported": 0
+  },
+  "actual_professional_evidence": {
+    "reviewers_invited": 0,
+    "reviews_completed": 0,
+    "reviews_approved_for_formative_test": 0
+  },
+  "non_human_preflight": {
+    "all_case_deterministic_checks": 120,
+    "semantic_force_cases_examined": 25,
+    "cases_revised": 18,
+    "evidence_effect": "none"
+  },
+  "evidence_upgrades": 0,
+  "release_claim": "No case is target-user validated or professionally approved."
+}

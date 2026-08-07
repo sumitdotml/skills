@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/yasashii-nihongo/domain-review.schema.json",
+  "title": "Qualified domain review record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "review_id",
+    "study_id",
+    "case_id",
+    "corpus_sha256",
+    "reviewed_at",
+    "reviewer",
+    "authoritative_sources",
+    "semantic_reviews",
+    "force_review",
+    "term_dispositions",
+    "currentness",
+    "findings",
+    "decision",
+    "review_status",
+    "evidence_effect",
+    "attestation"
+  ],
+  "properties": {
+    "review_id": {"type": "string", "pattern": "^DR-[0-9]{8}-[0-9]{3}$"},
+    "study_id": {"const": "YN-FORM-2026-01"},
+    "case_id": {"type": "string", "pattern": "^YN-[0-9]{3}$"},
+    "corpus_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "reviewed_at": {"type": "string", "format": "date"},
+    "reviewer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewer_code", "role", "qualification_basis", "organization_type", "independence", "conflicts_disclosed"],
+      "properties": {
+        "reviewer_code": {"type": "string", "pattern": "^REV-[A-Z0-9-]+$"},
+        "role": {"type": "string", "minLength": 1},
+        "qualification_basis": {"type": "string", "minLength": 1},
+        "organization_type": {"type": "string", "minLength": 1},
+        "independence": {"enum": ["independent", "content_owner", "implementation_team", "other"]},
+        "conflicts_disclosed": {"type": "boolean"},
+        "conflict_notes": {"type": "string"}
+      }
+    },
+    "authoritative_sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "owner", "version_or_effective_date", "locator", "checked_at"],
+        "properties": {
+          "title": {"type": "string", "minLength": 1},
+          "owner": {"type": "string", "minLength": 1},
+          "version_or_effective_date": {"type": "string", "minLength": 1},
+          "locator": {"type": "string", "minLength": 1},
+          "checked_at": {"type": "string", "format": "date"},
+          "scope_notes": {"type": "string"}
+        }
+      }
+    },
+    "semantic_reviews": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["invariant", "source_value", "output_value", "status", "severity", "notes"],
+        "properties": {
+          "invariant": {"type": "string", "minLength": 1},
+          "source_value": {"type": "string"},
+          "output_value": {"type": "string"},
+          "status": {"enum": ["preserved", "clarified", "omitted", "changed", "invented", "uncertain"]},
+          "severity": {"enum": ["none", "observation", "minor", "major", "critical"]},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "force_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_force", "output_force", "status", "urgency_preserved", "choice_preserved", "dignity_risk", "notes"],
+      "properties": {
+        "source_force": {"type": "string", "minLength": 1},
+        "output_force": {"type": "string", "minLength": 1},
+        "status": {"enum": ["preserved", "weakened", "strengthened", "changed", "uncertain"]},
+        "urgency_preserved": {"enum": ["yes", "no", "not_applicable", "uncertain"]},
+        "choice_preserved": {"enum": ["yes", "no", "not_applicable", "uncertain"]},
+        "dignity_risk": {"enum": ["none_identified", "possible", "material", "uncertain"]},
+        "notes": {"type": "string"}
+      }
+    },
+    "term_dispositions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["candidate", "origin", "disposition", "notes"],
+        "properties": {
+          "candidate": {"type": "string", "minLength": 1},
+          "origin": {"enum": ["source_exact", "source_variant", "introduced_support", "uncertain"]},
+          "disposition": {"enum": ["preserve_exact", "preserve_and_gloss", "preserve_concept", "introduce_for_support", "reject", "uncertain"]},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "currentness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "as_of", "notes"],
+      "properties": {
+        "status": {"enum": ["current", "outdated", "uncertain"]},
+        "as_of": {"type": "string", "format": "date"},
+        "notes": {"type": "string"}
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "severity", "description", "required_action"],
+        "properties": {
+          "code": {"type": "string", "pattern": "^[A-Z]+_[A-Z0-9_]+$"},
+          "severity": {"enum": ["observation", "minor", "major", "critical"]},
+          "description": {"type": "string", "minLength": 1},
+          "required_action": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "decision": {"enum": ["approve_for_formative_test", "revise_and_resubmit", "not_in_scope", "escalate"]},
+    "review_status": {"enum": ["complete", "incomplete"]},
+    "evidence_effect": {"enum": ["none", "L3_candidate"]},
+    "attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewer_affirms_own_review", "reviewer_affirms_scope_limit", "signed_record_locator"],
+      "properties": {
+        "reviewer_affirms_own_review": {"const": true},
+        "reviewer_affirms_scope_limit": {"const": true},
+        "signed_record_locator": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

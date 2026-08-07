@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/yasashii-nihongo/corpus-case.schema.json",
+  "title": "Yasashii Nihongo aligned research case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "domain",
+    "mode",
+    "stakes",
+    "target_profile",
+    "source_text",
+    "reference_rewrite",
+    "operations",
+    "semantic_invariants",
+    "pragmatic_force",
+    "term_candidates",
+    "risk_tags",
+    "source_basis",
+    "provenance",
+    "target_feedback",
+    "validation_status"
+  ],
+  "properties": {
+    "id": {"type": "string", "pattern": "^YN-[0-9]{3}$"},
+    "domain": {
+      "enum": ["emergency", "administrative", "healthcare", "legal", "education", "workplace", "news", "everyday"]
+    },
+    "mode": {"enum": ["written", "spoken", "multimodal"]},
+    "stakes": {"enum": ["low", "consequential", "high", "critical"]},
+    "target_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["japanese", "script", "context"],
+      "properties": {
+        "japanese": {"type": "string"},
+        "script": {"type": "string"},
+        "context": {"type": "string"}
+      }
+    },
+    "source_text": {"type": "string", "minLength": 1},
+    "reference_rewrite": {"type": "string", "minLength": 1},
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "SELECT", "ADD_CONTEXT", "PRIORITIZE", "CHUNK", "SPLIT", "EXPLICIT_ACTOR", "VERBALIZE",
+          "RESOLVE_NEGATION", "CONCRETIZE", "COMMON_WORD", "PROTECT_TERM", "GLOSS", "PRESERVE_FORCE",
+          "DATE_EXPLICIT", "LIST", "VISUAL_AID", "RUBY_PROFILED", "SPACING_PROFILED", "DIRECT_ANSWER",
+          "CHECK_UNDERSTANDING", "REPAIR", "ESCALATE"
+        ]
+      }
+    },
+    "semantic_invariants": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+    "pragmatic_force": {"type": "string"},
+    "term_candidates": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Unreviewed exact terms, critical concepts, or introduced support terms that require an explicit reviewer disposition. Presence here does not assert that exact surface preservation is correct.",
+      "items": {"type": "string"}
+    },
+    "risk_tags": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Z]+_[A-Z0-9_]+$"}},
+    "source_basis": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^S[0-9]{2}$"}},
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claim_status", "derivation"],
+      "properties": {
+        "claim_status": {"enum": ["constructed", "adapted_from_sourced_pattern"]},
+        "derivation": {"type": "string"}
+      }
+    },
+    "target_feedback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "notes"],
+      "properties": {
+        "status": {"enum": ["not_collected", "formative", "summative", "operational"]},
+        "notes": {"type": "string"}
+      }
+    },
+    "validation_status": {
+      "enum": ["L0_draft", "L1_diagnostics", "L2_semantic_review", "L3_domain_review", "L4_formative_target_test", "L5_summative_target_test", "L6_operational"]
+    }
+  }
+}

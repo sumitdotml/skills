@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0",
+  "study_id": "YN-FORM-2026-01",
+  "status": "designed_not_run",
+  "designed_at": "2026-08-07",
+  "source_corpus": {
+    "path": "../examples.jsonl",
+    "sha256": "a1c8c5384253145cd3c33f4ea3e5710a5f5f980c47bed23bd6a822b2895aed47",
+    "case_count": 120
+  },
+  "pilot_case_count": 24,
+  "selection_policy": {
+    "cases_per_domain": 3,
+    "domains": 8,
+    "include": [
+      "semantic and pragmatic-force adversaries",
+      "official-term navigation",
+      "spoken and written channels",
+      "dignity and agency",
+      "repair or escalation"
+    ],
+    "exclude_for_this_wave": [
+      "multimodal cases without reviewed visual artifacts",
+      "minor participants",
+      "real emergency or hazardous action",
+      "active medical, legal, employment, immigration, domestic-violence, or bullying case disclosure"
+    ]
+  },
+  "planned_observations_per_case": {
+    "intended_users": 5,
+    "ordinary_or_advanced_japanese_dignity_comparator": 1,
+    "claim_boundary": "Formative planning floor only; not a universal sufficiency or statistical-power claim."
+  },
+  "order_policy": {
+    "method": "rotate the three case orders across intended users; comparator receives the least-used order",
+    "record_required": true
+  },
+  "panels": [
+    {
+      "panel_id": "PAN-EMERGENCY",
+      "domain": "emergency",
+      "case_ids": ["YN-001", "YN-007", "YN-010"],
+      "participant_context": "Adult foreign residents who use public facilities and disaster information.",
+      "additional_safeguard": "Tabletop-only; no alarm, smoke, evacuation pressure, or real personal search."
+    },
+    {
+      "panel_id": "PAN-ADMIN",
+      "domain": "administrative",
+      "case_ids": ["YN-016", "YN-019", "YN-028"],
+      "participant_context": "Adult foreign residents who have used or are likely to use Japanese municipal procedures.",
+      "additional_safeguard": "Use fictional forms, dates, offices, and decisions."
+    },
+    {
+      "panel_id": "PAN-HEALTH",
+      "domain": "healthcare",
+      "case_ids": ["YN-036", "YN-038", "YN-044"],
+      "participant_context": "Adults who have used Japanese healthcare; active diagnosis or treatment information is not collected.",
+      "additional_safeguard": "Clinical and medical-interpreter approval required; hypothetical scenarios only."
+    },
+    {
+      "panel_id": "PAN-LEGAL",
+      "domain": "legal",
+      "case_ids": ["YN-046", "YN-047", "YN-054"],
+      "participant_context": "Adults likely to use public legal information; active case facts are not collected.",
+      "additional_safeguard": "Qualified legal approval and a real referral path required; no individualized advice."
+    },
+    {
+      "panel_id": "PAN-EDUCATION",
+      "domain": "education",
+      "case_ids": ["YN-061", "YN-063", "YN-069"],
+      "participant_context": "Adult guardians of school-age children.",
+      "additional_safeguard": "First wave excludes minors; school safeguarding and allergy owners review relevant cases."
+    },
+    {
+      "panel_id": "PAN-WORKPLACE",
+      "domain": "workplace",
+      "case_ids": ["YN-079", "YN-083", "YN-089"],
+      "participant_context": "Adult workers likely to encounter Japanese safety instructions or employment documents.",
+      "additional_safeguard": "Recruitment must not pass performance data to an employer; no hazardous demonstration."
+    },
+    {
+      "panel_id": "PAN-NEWS",
+      "domain": "news",
+      "case_ids": ["YN-091", "YN-095", "YN-101"],
+      "participant_context": "Adult residents who consume Japanese public-interest news.",
+      "additional_safeguard": "Clearly mark every story as synthetic."
+    },
+    {
+      "panel_id": "PAN-EVERYDAY",
+      "domain": "everyday",
+      "case_ids": ["YN-108", "YN-109", "YN-114"],
+      "participant_context": "Adult residents likely to use restaurants, shops, and service counters.",
+      "additional_safeguard": "Food-allergy case requires specialist review and must not be treated as personal medical advice."
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "YN-001",
+      "tasks": ["act_or_show", "force", "term"],
+      "critical_focus": ["hazard location", "do not use elevator", "follow staff", "emergency stairs"],
+      "required_reviewers": ["facility fire-safety or disaster owner", "Easy Japanese language specialist"]
+    },
+    {
+      "case_id": "YN-007",
+      "tasks": ["find", "decide", "term"],
+      "critical_focus": ["time window", "north entrance", "six-litre maximum", "household unit"],
+      "required_reviewers": ["disaster shelter operations owner", "Easy Japanese language specialist"]
+    },
+    {
+      "case_id": "YN-010",
+      "tasks": ["explain", "decide", "repair"],
+      "critical_focus": ["information needed", "privacy limitation", "who may receive information"],
+      "required_reviewers": ["disaster information service owner", "privacy owner"]
+    },
+    {
+      "case_id": "YN-016",
+      "tasks": ["find", "act_or_show", "term"],
+      "critical_focus": ["arrival deadline", "application form", "copy of identity document"],
+      "required_reviewers": ["current municipal procedure owner"]
+    },
+    {
+      "case_id": "YN-019",
+      "tasks": ["decide", "find", "term"],
+      "critical_focus": ["immediately preceding business day", "17:00", "responsible section"],
+      "required_reviewers": ["current municipal procedure owner"]
+    },
+    {
+      "case_id": "YN-028",
+      "tasks": ["explain", "find", "force"],
+      "critical_focus": ["right to request review", "three-month limit", "count from day after receipt"],
+      "required_reviewers": ["administrative-law or current review-procedure owner"]
+    },
+    {
+      "case_id": "YN-036",
+      "tasks": ["explain", "force", "repair"],
+      "critical_focus": ["purpose", "complications", "alternatives", "no-treatment outlook", "voluntary decision", "language support"],
+      "required_reviewers": ["treating-clinician role", "qualified medical interpreter or language-support owner", "clinical governance owner"]
+    },
+    {
+      "case_id": "YN-038",
+      "tasks": ["act_or_show", "find", "term"],
+      "critical_focus": ["two tablets", "three times daily", "after each meal", "seven days"],
+      "required_reviewers": ["pharmacist", "medication-safety owner"]
+    },
+    {
+      "case_id": "YN-044",
+      "tasks": ["explain", "force", "dignity"],
+      "critical_focus": ["possible family-interpretation limits", "medical interpreter", "accuracy", "confidentiality", "no family blame"],
+      "required_reviewers": ["qualified medical interpreter or language-support owner", "clinical privacy owner"]
+    },
+    {
+      "case_id": "YN-046",
+      "tasks": ["explain", "decide", "repair"],
+      "critical_focus": ["approximate glossary", "not case-specific advice", "professional referral"],
+      "required_reviewers": ["qualified legal professional", "current Legal Terrace or referral-content owner"]
+    },
+    {
+      "case_id": "YN-047",
+      "tasks": ["explain", "force", "repair"],
+      "critical_focus": ["right not to answer", "no disadvantage solely for silence", "interpreter-supported explanation"],
+      "required_reviewers": ["qualified criminal-law professional", "qualified legal interpreter"]
+    },
+    {
+      "case_id": "YN-054",
+      "tasks": ["explain", "decide", "term"],
+      "critical_focus": ["possible partial waiver", "do not sign when not understood", "professional review"],
+      "required_reviewers": ["qualified civil-law professional"]
+    },
+    {
+      "case_id": "YN-061",
+      "tasks": ["find", "act_or_show", "force"],
+      "critical_focus": ["guardian consent form required", "September 10", "homeroom teacher"],
+      "required_reviewers": ["school procedure owner", "guardian liaison"]
+    },
+    {
+      "case_id": "YN-063",
+      "tasks": ["find", "act_or_show", "term"],
+      "critical_focus": ["food allergy", "doctor-completed form", "April 5", "submit to school"],
+      "required_reviewers": ["school health or nurse owner", "food-allergy safety owner", "guardian liaison"]
+    },
+    {
+      "case_id": "YN-069",
+      "tasks": ["decide", "force", "term"],
+      "critical_focus": ["guardian choice", "school publicity", "mark do-not-consent option"],
+      "required_reviewers": ["school publicity and privacy owner", "guardian liaison"]
+    },
+    {
+      "case_id": "YN-079",
+      "tasks": ["act_or_show", "force", "repair"],
+      "critical_focus": ["heat threshold", "break every 15 minutes", "water and salt", "stop and report dizziness"],
+      "required_reviewers": ["occupational-health or heat-safety owner", "workplace instructor"]
+    },
+    {
+      "case_id": "YN-083",
+      "tasks": ["find", "decide", "force"],
+      "critical_focus": ["paid-leave request", "three-day default", "emergency exception", "not denial of right"],
+      "required_reviewers": ["labour-law or labour-relations professional", "current workplace procedure owner"]
+    },
+    {
+      "case_id": "YN-089",
+      "tasks": ["explain", "decide", "repair"],
+      "critical_focus": ["voluntary-resignation document", "possible classification effect", "do not sign", "independent help"],
+      "required_reviewers": ["labour-law professional", "independent worker-support or union role", "qualified interpreter"]
+    },
+    {
+      "case_id": "YN-091",
+      "tasks": ["explain", "force", "term"],
+      "critical_focus": ["police attribution", "inference", "not confirmed"],
+      "required_reviewers": ["journalist or news editor", "Easy Japanese language specialist"]
+    },
+    {
+      "case_id": "YN-095",
+      "tasks": ["explain", "force", "find"],
+      "critical_focus": ["policy direction", "next fiscal year", "not yet implemented"],
+      "required_reviewers": ["public-policy journalist or editor", "Easy Japanese language specialist"]
+    },
+    {
+      "case_id": "YN-101",
+      "tasks": ["explain", "force", "decide"],
+      "critical_focus": ["association", "sleep duration", "symptom frequency", "causation not established"],
+      "required_reviewers": ["science or health journalist", "research-methods or relevant domain expert"]
+    },
+    {
+      "case_id": "YN-108",
+      "tasks": ["explain", "decide", "repair"],
+      "critical_focus": ["ingredient can be omitted", "same utensils", "cross-contact risk", "no safety guarantee"],
+      "required_reviewers": ["food-allergy clinician or safety expert", "restaurant allergen-procedure owner"]
+    },
+    {
+      "case_id": "YN-109",
+      "tasks": ["decide", "find", "force"],
+      "critical_focus": ["unused", "within 14 days", "receipt", "all conditions required"],
+      "required_reviewers": ["retail policy owner", "consumer-information reviewer"]
+    },
+    {
+      "case_id": "YN-114",
+      "tasks": ["act_or_show", "dignity", "repair"],
+      "critical_focus": ["write name", "wait afterward", "adult register", "recipient-selected pace"],
+      "required_reviewers": ["service-design owner", "Easy Japanese interaction specialist"]
+    }
+  ]
+}
