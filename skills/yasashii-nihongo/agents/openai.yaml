@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yasashii Nihongo"
+  short_description: "Rewrite and audit recipient-centered Japanese"
+  default_prompt: "Use $yasashii-nihongo to rewrite this Japanese for the stated audience and audit meaning, force, terminology, and escalation needs."
