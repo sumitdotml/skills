@@ -41,7 +41,7 @@ Rerunning the installer skips identical skills and avoids duplicate guardrails, 
 
 ## 4. Available Skills
 
-`coding-principles`, `commit`, `design-taste-frontend`, `mistake-memory-guardrails`, `model-debate`, `project-state`, `read-arxiv-paper`, `tinygrad`, `verification-honesty`, `bro`, and `writing-style`.
+`bro`, `coding-principles`, `commit`, `design-taste-frontend`, `mistake-memory-guardrails`, `model-debate`, `project-state`, `read-arxiv-paper`, `tinygrad`, `verification-honesty`, `writing-style`, and `yasashii-nihongo`.
 
 Run `./install.sh --list` for descriptions.
 
