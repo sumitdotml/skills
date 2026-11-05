@@ -1,0 +1,215 @@
+#!/usr/bin/env bash
+# wispr-live: read the Wispr Flow notetaker's transcript while a meeting is recorded.
+#
+# Wispr writes one JSON line per finished sentence, about 6 s after the speaker
+# stops, to ~/Library/Application Support/Wispr Flow/meetings/<meeting-id>/live.ndjson.
+# This script only reads that file. The format is Wispr's own and may change with
+# an app update; lines it does not understand print as "!!".
+#
+# jq turns each line into tab-separated fields and one awk process prints them:
+# plain when piped (what agents read, described in SKILL.md), coloured in a terminal.
+# Headers go to stdout when following, so a Monitor sees a meeting switch, and to
+# stderr with --once, so `| tail` keeps only transcript lines.
+set -uo pipefail
+
+usage() {
+  cat <<'USAGE'
+Usage: wispr-live [options] [meeting-id or its first characters]
+
+Read the Wispr Flow notetaker's transcript while a meeting is being recorded.
+
+  (no option)     show the recording so far, then follow new lines (Ctrl-C to stop);
+                  waits if nothing is recording, switches when a new recording starts
+  --once          print and exit (agents: always use this)
+  --since 5m      only lines from the last 5 minutes (also 90s)
+  --since 12:34   only lines from 12:34 into the recording
+  --new           when following, skip what is already there
+  --every N       when following, check every N seconds (default 0.5; Monitor: 60)
+  -h, --help      show this help
+
+Meeting: the one recording now, else the newest. Give an id (or its start) for another.
+Lines:   [m:ss] speaker: text
+         mic 1, mic 2 ...  voices on this computer's microphone (usually the user;
+                           others in the room show here too)
+         1001, 1002 ...    voices from the call, then Wispr's name guess (often wrong)
+Colour:  in a terminal only; piped output stays plain. NO_COLOR=1 turns it off.
+USAGE
+}
+
+die() { echo "wispr-live: $1" >&2; exit 2; }
+need() { [[ $# -ge 2 && $2 != -* ]] || die "$1 needs a value (try --help)"; }
+
+command -v jq >/dev/null 2>&1 || die "jq is required (brew install jq)"
+
+dir="$HOME/Library/Application Support/Wispr Flow/meetings"
+skip=0; every=0.5; once=0; id=""; since=""
+while (($#)); do
+  case "$1" in
+    --once) once=1 ;;
+    --new) skip=1 ;;
+    --since) need "$@"; since="$2"; shift ;;
+    --every) need "$@"; every="$2"; shift ;;
+    -h|--help) usage; exit 0 ;;
+    -*) die "unknown option: $1 (try --help)" ;;
+    *) [[ -z $id ]] || die "give one meeting id, not two"; id="$1" ;;
+  esac
+  shift
+done
+
+[[ $every =~ ^[0-9]+([.][0-9]+)?$ ]] && [[ $every != 0 ]] || die "--every needs seconds, e.g. 60"
+since_ms=0; since_s=-1
+if [[ -n $since ]]; then
+  if [[ $since =~ ^([0-9]+)([ms])$ ]]; then
+    n=$((10#${BASH_REMATCH[1]})); [[ ${BASH_REMATCH[2]} == m ]] && n=$((n * 60))
+    since_ms=$(( ($(date +%s) - n) * 1000 ))
+  elif [[ $since =~ ^([0-9]+):([0-5][0-9])$ ]]; then
+    since_s=$(( 10#${BASH_REMATCH[1]} * 60 + 10#${BASH_REMATCH[2]} ))
+  else
+    die "--since takes a time ago (5m, 90s) or a recording time (12:34)"
+  fi
+fi
+
+[[ -d $dir ]] || die "no Wispr Flow meetings folder yet ($dir); record a meeting first"
+
+pretty=0
+[[ -t 1 && -z ${NO_COLOR:-} && ${TERM:-} != dumb ]] && pretty=1
+
+recording() { [[ -f $1/mic.pcm || -f $1/system.pcm ]]; }
+count() { wc -l < "$1" | tr -d ' '; }
+
+# resolving a given id once; without one, picking again on every check so a new recording is found
+fixed=""
+if [[ -n $id ]]; then
+  matches=()
+  for d in "$dir/$id"*/; do [[ -f ${d}live.ndjson ]] && matches+=("${d%/}"); done
+  ((${#matches[@]} > 0)) || die "no meeting starting with '$id'"
+  ((${#matches[@]} == 1)) || die "'$id' matches ${#matches[@]} meetings; give more characters"
+  fixed="${matches[0]}/live.ndjson"
+fi
+
+pick() {
+  [[ -n $fixed ]] && { echo "$fixed"; return; }
+  local p best=""
+  for p in "$dir"/*/mic.pcm "$dir"/*/system.pcm; do
+    p="${p%/*}/live.ndjson"
+    [[ -f $p ]] || continue
+    [[ -z $best || $p -nt $best ]] && best=$p
+  done
+  [[ -n $best ]] && { echo "$best"; return; }
+  ls -t "$dir"/*/live.ndjson 2>/dev/null | head -n 1
+}
+
+status() {  # $1 = meeting folder
+  local last ms
+  if recording "$1"; then echo "recording"; return; fi
+  last=$(tail -n 1 "$1/live.ndjson")
+  ms=$(jq -r 'select(.marker == "paused") | .epochMs // empty' <<<"$last" 2>/dev/null)
+  if [[ -n $ms ]]; then echo "ended $(date -r $((ms / 1000)) '+%H:%M')"
+  else echo "not recording"; fi
+}
+
+# passing tab-separated records from jq and the loop to render:
+#   H id status started last | I text | T m:ss source id name text | M marker hh:mm | W text
+header() {  # $1 = live.ndjson
+  local d; d=$(dirname "$1")
+  printf 'H\t%s\t%s\t%s\t%s\n' "$(basename "$d")" "$(status "$d")" \
+    "$(date -r "$(stat -f %B "$d")" '+%m-%d %H:%M')" "$(date -r "$1" '+%H:%M:%S')"
+}
+
+fmt='def secs: try (split(":") | map(tonumber) | .[0] * 60 + .[1]) catch 0;
+     def clean: tostring | gsub("[\t\r\n]"; " ");
+     select(length > 0) | (fromjson? // null) as $o
+     | if $o == null then "W\tunreadable line (has Wispr changed its format?)"
+       else $o
+       | if .text then
+           select((.endEpochMs // 0) >= $since_ms and ((.timestamp // "0:00") | secs) >= $since_s)
+           | ["T", (.timestamp // "?"), (.speaker.source // "?"), (.speaker.id // "?"),
+              (.speaker.name // ""), (.text | sub("^ +"; ""))] | map(clean) | join("\t")
+         elif .marker then
+           "M\t\(.marker | clean)\t\((.epochMs // 0) / 1000 | floor | strflocaltime("%H:%M"))"
+         elif .meta then empty
+         else "W\tunknown line with keys \(keys | join(",")) (has Wispr changed its format?)" end
+       end'
+records() { jq -rR --unbuffered --argjson since_ms "$since_ms" --argjson since_s "$since_s" "$fmt"; }
+
+# keeping one formatter for the whole run, so the colour view remembers who spoke last
+render() {
+  local e=$'\033'
+  awk -F'\t' -v pretty="$pretty" -v hdr_err="$once" \
+      -v R="$e[0m" -v B="$e[1m" -v D="$e[2m" -v I="$e[3m" -v RED="$e[31m" -v YEL="$e[33m" \
+      -v MIC="$e[32m|$e[92m" -v CALL="$e[36m|$e[35m|$e[34m|$e[33m" '
+    BEGIN { nm = split(MIC, mic, "|"); nc = split(CALL, call, "|"); prev = "" }
+    function out(s) { if (hdr_err) { print s > "/dev/stderr"; fflush("/dev/stderr") } else { print s; fflush() } }
+    function label(src, id, name) {
+      if (src == "mic") return "mic " id
+      return (name != "") ? id " " name : id
+    }
+    $1 == "H" {
+      prev = ""
+      if (!pretty) { out("== " $2 " · " $3 " · started " $4 " · last line " $5 " ==") ; next }
+      dot = ($3 == "recording") ? RED "●" R " " B "recording" R : D "○ " $3 R
+      out("")
+      out(D "── " R B substr($2, 1, 8) R D " · " R dot D " · started " $4 " · last line " $5 " ──" R)
+      next
+    }
+    $1 == "I" { if (pretty) { print ""; print D "  … " $2 R } else print "== " $2 " =="; fflush(); next }
+    $1 == "M" {
+      if (pretty) { print ""; print D I "  ⏸ recording " $2 " at " $3 R; prev = "" }
+      else print "-- recording " $2 " at " $3 " --"
+      fflush(); next
+    }
+    $1 == "W" { if (pretty) print YEL "  !! " $2 R; else print "!! " $2; fflush(); next }
+    $1 == "T" {
+      if (!pretty) { print "[" $2 "] " label($3, $4, $5) ": " $6; fflush(); next }
+      key = $3 " " $4
+      if (key != prev) {
+        if ($3 == "mic") c = mic[(($4 + 0) - 1) % nm + 1]
+        else c = call[((($4 + 0) - 1001) % nc + nc) % nc + 1]
+        who = ($3 == "mic") ? "mic " $4 : $4
+        print ""
+        print "  " B c who R (($3 != "mic" && $5 != "") ? D " · " $5 R : "")
+        prev = key
+      }
+      printf "  %s%5s%s  %s\n", D, $2, R, $6
+      fflush(); next
+    }'
+}
+
+file=$(pick)
+[[ -n $file && -f $file ]] || die "no live.ndjson found; record a meeting first"
+
+if ((once)); then
+  n=$(count "$file")
+  { header "$file"; head -n "$n" "$file" | records; } | render
+  exit 0
+fi
+
+cur=""; done_lines=0; first=1; waiting=0
+while true; do
+  file=$(pick)
+  if [[ -n $file && -f $file && $file != "$cur" ]]; then
+    if [[ -z $fixed && -z $cur ]] && ! recording "$(dirname "$file")"; then
+      # nothing recording at start: saying so once and waiting, instead of dumping an old meeting
+      if ((!waiting)); then
+        header "$file"
+        printf 'I\tnothing is recording; waiting for a recording to start (Ctrl-C to stop)\n'
+        waiting=1; first=0
+      fi
+      sleep "$every"; continue
+    fi
+    cur=$file
+    header "$cur"
+    if ((first && skip)); then done_lines=$(count "$cur"); else done_lines=0; fi
+    first=0
+  fi
+  if [[ -n $cur && -f $cur ]]; then
+    total=$(count "$cur")
+    if ((total < done_lines)); then done_lines=0; header "$cur"; fi
+    if ((total > done_lines)); then
+      # taking complete lines only; a line still being written has no newline yet
+      tail -n +"$((done_lines + 1))" "$cur" | head -n "$((total - done_lines))" | records
+      done_lines=$total
+    fi
+  fi
+  sleep "$every"
+done | render
