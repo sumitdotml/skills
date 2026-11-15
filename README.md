@@ -41,7 +41,7 @@ Rerunning the installer skips identical skills and avoids duplicate guardrails, 
 
 ## 4. Available Skills
 
-`bro`, `coding-principles`, `commit`, `design-taste-frontend`, `mistake-memory-guardrails`, `model-debate`, `project-state`, `read-arxiv-paper`, `tinygrad`, `verification-honesty`, `wispr-live`, `writing-style`, and `yasashii-nihongo`.
+`bro`, `coding-principles`, `commit`, `design-taste-frontend`, `learning-diagrams`, `mistake-memory-guardrails`, `model-debate`, `project-state`, `read-arxiv-paper`, `tinygrad`, `verification-honesty`, `wispr-live`, `writing-style`, and `yasashii-nihongo`.
 
 `wispr-live` also ships a command. Run `skills/wispr-live/install.sh` to install the skill and link `wispr-live` into `~/.local/bin` (macOS, needs `jq`).
 
