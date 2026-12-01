@@ -1,4 +1,4 @@
-Original concept: Dillon Mulroy (Cloudflare) - https://x.com/dillon_mulroy
+Original concept: Dillon Mulroy - https://x.com/dillon_mulroy
 
 Extended beyond the original "restate the last message" idea: now also
 covers explaining fresh topics, guarantees no technical detail or scope
