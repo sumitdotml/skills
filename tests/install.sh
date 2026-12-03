@@ -16,7 +16,7 @@ run_in_project() {
   (cd "$PROJECT" && HOME="$HOME_DIR" "$ROOT/install.sh" "$@")
 }
 
-run_in_project --scope project --tools both --skills writing-style,commit,yasashii-nihongo,learning-diagrams > "$TMP/project-install.log"
+run_in_project --scope project --tools both --skills writing-style,commit,yasashii-nihongo,learning-diagrams,socratic-tutor > "$TMP/project-install.log"
 
 cmp "$ROOT/skills/writing-style/SKILL.md" "$PROJECT/.agents/skills/writing-style/SKILL.md"
 cmp "$ROOT/skills/learning-diagrams/references/figjam-helpers.js" "$PROJECT/.agents/skills/learning-diagrams/references/figjam-helpers.js"
@@ -24,10 +24,11 @@ cmp "$ROOT/skills/learning-diagrams/references/style-reference.png" "$PROJECT/.c
 cmp "$ROOT/skills/commit/SKILL.md" "$PROJECT/.claude/skills/commit/SKILL.md"
 cmp "$ROOT/skills/yasashii-nihongo/agents/openai.yaml" "$PROJECT/.agents/skills/yasashii-nihongo/agents/openai.yaml"
 cmp "$ROOT/skills/yasashii-nihongo/scripts/validate_audit.py" "$PROJECT/.claude/skills/yasashii-nihongo/scripts/validate_audit.py"
+cmp "$ROOT/skills/socratic-tutor/citation.txt" "$PROJECT/.agents/skills/socratic-tutor/citation.txt"
 test -f "$PROJECT/.claude/existing.txt"
 test ! -e "$PROJECT/.agents/skills/tinygrad"
 
-run_in_project --scope project --tools both --skills writing-style,commit,yasashii-nihongo,learning-diagrams > "$TMP/rerun.log"
+run_in_project --scope project --tools both --skills writing-style,commit,yasashii-nihongo,learning-diagrams,socratic-tutor > "$TMP/rerun.log"
 grep -Fq "Nothing needs to be changed." "$TMP/rerun.log"
 
 run_in_project --scope project --tools codex --skills none > "$TMP/none.log"
